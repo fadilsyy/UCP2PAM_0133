@@ -1,0 +1,46 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
+package com.example.ternakku.view
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
+import com.example.ternakku.viewmodel.PenyediaViewModel
+import com.example.ternakku.viewmodel.TambahViewModel
+
+@Composable
+fun FormTambahScreen(
+    onKembali: () -> Unit,
+    onBerhasil: () -> Unit,
+    viewModel: TambahViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    LaunchedEffect(viewModel.berhasil) {
+        if (viewModel.berhasil) onBerhasil()
+    }
+
+    Scaffold(
+        topBar = {
+            BarAtas(
+                judul = stringResource(R.string.form_tambah_judul),
+                onKembali = onKembali
+            )
+        }
+    ) { innerPadding ->
+        FormHewan(
+            form = viewModel.form,
+            sedangMenyimpan = viewModel.sedangMenyimpan,
+            pesanError = viewModel.pesanError,
+            onSimpan = viewModel::simpan,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
+                .imePadding()
+        )
+    }
+}

@@ -1,57 +1,55 @@
 package com.example.ternakku.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import com.example.ternakku.R
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
-
+/** Satu skema terang dari colors.xml. Dynamic color dan tema gelap tidak dipakai. */
 @Composable
-fun TernakKUTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+fun TernakkuTheme(content: @Composable () -> Unit) {
+    val skemaTerang = lightColorScheme(
+        primary = colorResource(R.color.hijau_utama),
+        onPrimary = colorResource(R.color.putih_di_atas_hijau),
+        primaryContainer = colorResource(R.color.hijau_wadah),
+        onPrimaryContainer = colorResource(R.color.hijau_tua_di_atas_wadah),
+        inversePrimary = colorResource(R.color.hijau_muda_terbalik),
+        secondary = colorResource(R.color.kuning_utama),
+        onSecondary = colorResource(R.color.cokelat_di_atas_kuning),
+        secondaryContainer = colorResource(R.color.kuning_wadah),
+        onSecondaryContainer = colorResource(R.color.cokelat_di_atas_kuning_wadah),
+        tertiary = colorResource(R.color.kuning_tersier),
+        onTertiary = colorResource(R.color.cokelat_di_atas_tersier),
+        tertiaryContainer = colorResource(R.color.kuning_tersier_wadah),
+        onTertiaryContainer = colorResource(R.color.cokelat_di_atas_tersier_wadah),
+        background = colorResource(R.color.putih_latar),
+        onBackground = colorResource(R.color.teks_di_atas_latar),
+        surface = colorResource(R.color.putih_permukaan),
+        onSurface = colorResource(R.color.teks_di_atas_permukaan),
+        surfaceVariant = colorResource(R.color.permukaan_varian),
+        onSurfaceVariant = colorResource(R.color.teks_di_atas_permukaan_varian),
+        surfaceTint = colorResource(R.color.hijau_utama),
+        inverseSurface = colorResource(R.color.permukaan_terbalik),
+        inverseOnSurface = colorResource(R.color.teks_di_atas_permukaan_terbalik),
+        error = colorResource(R.color.kesalahan),
+        onError = colorResource(R.color.putih_di_atas_kesalahan),
+        errorContainer = colorResource(R.color.kesalahan_wadah),
+        onErrorContainer = colorResource(R.color.teks_di_atas_kesalahan_wadah),
+        outline = colorResource(R.color.garis_tepi),
+        outlineVariant = colorResource(R.color.garis_tepi_varian),
+        scrim = colorResource(R.color.black),
+        surfaceBright = colorResource(R.color.permukaan_terang),
+        surfaceDim = colorResource(R.color.permukaan_redup),
+        surfaceContainerLowest = colorResource(R.color.permukaan_wadah_terendah),
+        surfaceContainerLow = colorResource(R.color.permukaan_wadah_rendah),
+        surfaceContainer = colorResource(R.color.permukaan_wadah),
+        surfaceContainerHigh = colorResource(R.color.permukaan_wadah_tinggi),
+        surfaceContainerHighest = colorResource(R.color.permukaan_wadah_tertinggi)
+    )
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = skemaTerang,
         typography = Typography,
         content = content
     )
