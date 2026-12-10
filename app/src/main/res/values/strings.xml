@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">TernakKU</string>
+
+    <!-- Aksi umum -->
+    <string name="aksi_coba_lagi">Coba lagi</string>
+    <string name="aksi_simpan">Simpan</string>
+    <string name="aksi_batal">Batal</string>
+    <string name="aksi_hapus">Hapus</string>
+    <string name="aksi_ubah">Ubah</string>
+    <string name="aksi_pilih">Pilih</string>
+
+    <!-- Content description ikon -->
+    <string name="cd_kembali">Kembali</string>
+    <string name="cd_tambah">Tambah hewan</string>
+    <string name="cd_hapus">Hapus</string>
+    <string name="cd_ubah">Ubah</string>
+    <string name="cd_cari">Cari</string>
+    <string name="cd_bersihkan_pencarian">Bersihkan pencarian</string>
+    <string name="cd_keluar">Keluar</string>
+    <string name="cd_tampilkan_password">Tampilkan password</string>
+    <string name="cd_sembunyikan_password">Sembunyikan password</string>
+    <string name="cd_kosongkan_tanggal">Kosongkan tanggal lahir</string>
+
+    <!-- Pesan buatan aplikasi -->
+    <string name="error_jaringan">Tidak dapat terhubung ke server. Periksa jaringan dan alamat server.</string>
+    <string name="error_umum">Terjadi kesalahan. Coba lagi.</string>
+    <string name="pesan_sesi_berakhir">Sesi berakhir, silakan login kembali</string>
+    <string name="pesan_registrasi_berhasil">Registrasi berhasil, silakan login</string>
+
+    <!-- Validasi klien -->
+    <string name="error_email_tidak_valid">Format email tidak valid</string>
+    <string name="error_password_kosong">Password tidak boleh kosong</string>
+    <string name="error_username_tidak_valid">Username minimal 3 karakter dan tanpa spasi</string>
+    <string name="error_password_pendek">Password minimal 8 karakter</string>
+    <string name="error_nama_kosong">Nama tidak boleh kosong</string>
+    <string name="error_jenis_kosong">Jenis tidak boleh kosong</string>
+    <string name="error_harga_tidak_valid">Harga harus berupa angka bulat lebih dari 0 (maksimal 2.147.483.647)</string>
+
+    <!-- Login -->
+    <string name="login_judul">Masuk ke TernakKU</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_tombol_masuk">Masuk</string>
+    <string name="login_belum_punya_akun">Belum punya akun?</string>
+    <string name="login_tombol_daftar">Daftar</string>
+
+    <!-- Register -->
+    <string name="register_judul">Daftar Akun</string>
+    <string name="register_username">Username</string>
+    <string name="register_email">Email</string>
+    <string name="register_password">Password</string>
+    <string name="register_tombol_daftar">Daftar</string>
+
+    <!-- Katalog -->
+    <string name="katalog_judul">Katalog Hewan</string>
+    <string name="katalog_cari">Cari nama hewan</string>
+    <string name="katalog_kosong">Belum ada data hewan</string>
+    <string name="katalog_tidak_ditemukan">Hewan tidak ditemukan</string>
+
+    <!-- Detail -->
+    <string name="detail_judul">Detail Hewan</string>
+    <string name="detail_dialog_hapus_judul">Hapus data hewan ini?</string>
+    <string name="label_nama">Nama</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_tanggal_lahir">Tanggal lahir</string>
+    <string name="label_harga">Harga</string>
+    <string name="label_status">Status</string>
+
+    <!-- Form tambah / ubah -->
+    <string name="form_tambah_judul">Tambah Hewan</string>
+    <string name="form_ubah_judul">Ubah Hewan</string>
+    <string name="form_nama">Nama</string>
+    <string name="form_jenis">Jenis</string>
+    <string name="form_tanggal_lahir">Tanggal lahir (opsional)</string>
+    <string name="form_tanggal_placeholder">Pilih tanggal</string>
+    <string name="form_harga">Harga (Rp)</string>
+    <string name="form_status">Status</string>
+
+    <!-- Nilai tampilan -->
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+    <string name="tanggal_kosong">-</string>
+    <string name="format_rupiah">Rp %1$s</string>
+</resources>

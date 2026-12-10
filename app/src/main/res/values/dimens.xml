@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="jarak_sangat_kecil">4dp</dimen>
+    <dimen name="jarak_kecil">8dp</dimen>
+    <dimen name="jarak_sedang">16dp</dimen>
+    <dimen name="jarak_besar">24dp</dimen>
+    <dimen name="ruang_bawah_fab">88dp</dimen>
+    <dimen name="ukuran_loading_tombol">20dp</dimen>
+    <dimen name="tebal_garis_loading_tombol">2dp</dimen>
+</resources>

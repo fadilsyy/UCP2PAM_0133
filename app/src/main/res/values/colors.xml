@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bawaan template, dipertahankan -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Hijau (primary) -->
+    <color name="hijau_utama">#FF2E7D32</color>
+    <color name="putih_di_atas_hijau">#FFFFFFFF</color>
+    <color name="hijau_wadah">#FFC8E6C9</color>
+    <color name="hijau_tua_di_atas_wadah">#FF0B3D12</color>
+    <color name="hijau_muda_terbalik">#FFA5D6A7</color>
+
+    <!-- Kuning (secondary / tertiary) -->
+    <color name="kuning_utama">#FFF9A825</color>
+    <color name="cokelat_di_atas_kuning">#FF3B2A00</color>
+    <color name="kuning_wadah">#FFFFF3C4</color>
+    <color name="cokelat_di_atas_kuning_wadah">#FF3B2A00</color>
+    <color name="kuning_tersier">#FFFFCA28</color>
+    <color name="cokelat_di_atas_tersier">#FF3B2A00</color>
+    <color name="kuning_tersier_wadah">#FFFFF8E1</color>
+    <color name="cokelat_di_atas_tersier_wadah">#FF3B2A00</color>
+
+    <!-- Putih (background / surface) -->
+    <color name="putih_latar">#FFFFFFFF</color>
+    <color name="teks_di_atas_latar">#FF1B1F1B</color>
+    <color name="putih_permukaan">#FFFFFFFF</color>
+    <color name="teks_di_atas_permukaan">#FF1B1F1B</color>
+    <color name="permukaan_varian">#FFE4EFE2</color>
+    <color name="teks_di_atas_permukaan_varian">#FF414941</color>
+    <color name="garis_tepi">#FF717971</color>
+    <color name="garis_tepi_varian">#FFC1C9C1</color>
+    <color name="permukaan_terbalik">#FF2F312E</color>
+    <color name="teks_di_atas_permukaan_terbalik">#FFF0F1EC</color>
+    <color name="permukaan_wadah_terendah">#FFFFFFFF</color>
+    <color name="permukaan_wadah_rendah">#FFF7FBF5</color>
+    <color name="permukaan_wadah">#FFF1F6EF</color>
+    <color name="permukaan_wadah_tinggi">#FFEBF1E9</color>
+    <color name="permukaan_wadah_tertinggi">#FFE5EBE3</color>
+    <color name="permukaan_redup">#FFD9E0D7</color>
+    <color name="permukaan_terang">#FFFFFFFF</color>
+
+    <!-- Error -->
+    <color name="kesalahan">#FFBA1A1A</color>
+    <color name="putih_di_atas_kesalahan">#FFFFFFFF</color>
+    <color name="kesalahan_wadah">#FFFFDAD6</color>
+    <color name="teks_di_atas_kesalahan_wadah">#FF410002</color>
+</resources>
