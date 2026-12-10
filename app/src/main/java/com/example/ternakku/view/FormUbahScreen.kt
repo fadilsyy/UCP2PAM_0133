@@ -52,6 +52,8 @@ fun FormUbahScreen(
                 sedangMenyimpan = viewModel.sedangMenyimpan,
                 pesanError = viewModel.pesanError,
                 onSimpan = viewModel::simpan,
+                onKonfirmasiTerjual = viewModel::simpanSetelahKonfirmasi,
+                onBatalKonfirmasiTerjual = viewModel::batalkanKonfirmasi,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)

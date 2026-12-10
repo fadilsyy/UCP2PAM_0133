@@ -6,8 +6,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ternakku.R
 import com.example.ternakku.modeldata.HasilApi
+import com.example.ternakku.modeldata.HewanRequest
 import com.example.ternakku.modeldata.PesanUi
+import com.example.ternakku.modeldata.STATUS_TERJUAL
 import com.example.ternakku.repositori.HewanRepository
 import com.example.ternakku.uicontroller.DestinasiUbah
 import kotlinx.coroutines.launch
@@ -45,8 +48,15 @@ class UbahViewModel(
         viewModelScope.launch {
             when (val hasil = hewanRepository.detail(idHewan)) {
                 is HasilApi.Berhasil -> {
-                    form.isi(hasil.data)
-                    uiState = UbahUiState.Siap
+                    if (hasil.data.status == STATUS_TERJUAL) {
+                        // Hewan yang sudah terjual tidak boleh diubah lagi
+                        uiState = UbahUiState.Error(
+                            PesanUi.Sumber(R.string.error_hewan_terjual_tidak_dapat_diubah)
+                        )
+                    } else {
+                        form.isi(hasil.data)
+                        uiState = UbahUiState.Siap
+                    }
                 }
                 is HasilApi.Gagal -> uiState = UbahUiState.Error(hasil.pesan)
             }
@@ -56,8 +66,22 @@ class UbahViewModel(
     fun simpan() {
         if (sedangMenyimpan) return
         pesanError = null
-        val request = form.validasi() ?: return
+        val request = form.siapkanPengiriman() ?: return
+        kirim(request)
+    }
 
+    fun simpanSetelahKonfirmasi() {
+        if (sedangMenyimpan) return
+        pesanError = null
+        val request = form.konfirmasiTerjual() ?: return
+        kirim(request)
+    }
+
+    fun batalkanKonfirmasi() {
+        form.batalkanKonfirmasiTerjual()
+    }
+
+    private fun kirim(request: HewanRequest) {
         viewModelScope.launch {
             sedangMenyimpan = true
             when (val hasil = hewanRepository.ubah(idHewan, request)) {

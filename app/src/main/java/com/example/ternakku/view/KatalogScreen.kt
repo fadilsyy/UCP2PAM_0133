@@ -12,6 +12,10 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -31,10 +35,26 @@ fun KatalogScreen(
     onKeluar: () -> Unit,
     viewModel: KatalogViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    var tampilkanDialogKeluar by rememberSaveable { mutableStateOf(false) }
+
     // Muat ulang setiap kali layar ditampilkan kembali (setelah tambah, ubah, hapus)
     LifecycleResumeEffect(Unit) {
         viewModel.muat()
         onPauseOrDispose { }
+    }
+
+    if (tampilkanDialogKeluar) {
+        DialogKonfirmasi(
+            judul = stringResource(R.string.dialog_keluar_judul),
+            pesan = stringResource(R.string.dialog_keluar_pesan),
+            teksKonfirmasi = stringResource(R.string.aksi_keluar),
+            onKonfirmasi = {
+                tampilkanDialogKeluar = false
+                viewModel.keluar()
+                onKeluar()
+            },
+            onBatal = { tampilkanDialogKeluar = false }
+        )
     }
 
     Scaffold(
@@ -42,12 +62,7 @@ fun KatalogScreen(
             BarAtas(
                 judul = stringResource(R.string.katalog_judul),
                 aksi = {
-                    IconButton(
-                        onClick = {
-                            viewModel.keluar()
-                            onKeluar()
-                        }
-                    ) {
+                    IconButton(onClick = { tampilkanDialogKeluar = true }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Logout,
                             contentDescription = stringResource(R.string.cd_keluar)

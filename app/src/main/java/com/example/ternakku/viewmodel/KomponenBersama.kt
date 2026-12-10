@@ -261,6 +261,32 @@ fun DialogKonfirmasiHapus(onKonfirmasi: () -> Unit, onBatal: () -> Unit) {
     )
 }
 
+/** Dialog konfirmasi umum (tandai terjual, keluar). */
+@Composable
+fun DialogKonfirmasi(
+    judul: String,
+    pesan: String,
+    teksKonfirmasi: String,
+    onKonfirmasi: () -> Unit,
+    onBatal: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onBatal,
+        title = { Text(judul) },
+        text = { Text(pesan) },
+        confirmButton = {
+            TextButton(onClick = onKonfirmasi) {
+                Text(teksKonfirmasi)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onBatal) {
+                Text(stringResource(R.string.aksi_batal))
+            }
+        }
+    )
+}
+
 @Composable
 fun KolomPassword(
     nilai: String,
@@ -308,6 +334,8 @@ fun FormHewan(
     sedangMenyimpan: Boolean,
     pesanError: PesanUi?,
     onSimpan: () -> Unit,
+    onKonfirmasiTerjual: () -> Unit,
+    onBatalKonfirmasiTerjual: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val aktif = !sedangMenyimpan
@@ -460,5 +488,15 @@ fun FormHewan(
         ) {
             DatePicker(state = stateTanggal)
         }
+    }
+
+    if (form.tampilkanKonfirmasiTerjual) {
+        DialogKonfirmasi(
+            judul = stringResource(R.string.dialog_terjual_judul),
+            pesan = stringResource(R.string.dialog_terjual_pesan),
+            teksKonfirmasi = stringResource(R.string.dialog_terjual_konfirmasi),
+            onKonfirmasi = onKonfirmasiTerjual,
+            onBatal = onBatalKonfirmasiTerjual
+        )
     }
 }

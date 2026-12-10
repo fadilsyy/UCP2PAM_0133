@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
 import com.example.ternakku.modeldata.Hewan
+import com.example.ternakku.modeldata.STATUS_TERJUAL
 import com.example.ternakku.viewmodel.DetailUiState
 import com.example.ternakku.viewmodel.DetailViewModel
 import com.example.ternakku.viewmodel.PenyediaViewModel
@@ -98,6 +99,9 @@ private fun KontenDetail(
     onUbah: () -> Unit,
     onHapus: () -> Unit
 ) {
+    // Hewan yang sudah terjual tidak dapat diubah lagi
+    val terkunci = hewan.status == STATUS_TERJUAL
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -138,7 +142,7 @@ private fun KontenDetail(
         ) {
             Button(
                 onClick = onUbah,
-                enabled = !sedangMenghapus,
+                enabled = !sedangMenghapus && !terkunci,
                 modifier = Modifier.weight(1f)
             ) {
                 Icon(
@@ -168,6 +172,14 @@ private fun KontenDetail(
                     Text(stringResource(R.string.aksi_hapus))
                 }
             }
+        }
+
+        if (terkunci) {
+            Text(
+                text = stringResource(R.string.detail_catatan_terjual),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

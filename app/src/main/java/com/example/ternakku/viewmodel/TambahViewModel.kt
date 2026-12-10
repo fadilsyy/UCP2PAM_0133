@@ -10,6 +10,7 @@ import com.example.ternakku.modeldata.HasilApi
 import com.example.ternakku.modeldata.Hewan
 import com.example.ternakku.modeldata.HewanRequest
 import com.example.ternakku.modeldata.PesanUi
+import com.example.ternakku.modeldata.STATUS_TERJUAL
 import com.example.ternakku.modeldata.STATUS_TERSEDIA
 import com.example.ternakku.repositori.HewanRepository
 import kotlinx.coroutines.launch
@@ -32,6 +33,9 @@ class FormHewanState {
     var errorJenis by mutableStateOf<Int?>(null)
         private set
     var errorHarga by mutableStateOf<Int?>(null)
+        private set
+
+    var tampilkanKonfirmasiTerjual by mutableStateOf(false)
         private set
 
     fun ubahNama(nilai: String) {
@@ -89,6 +93,29 @@ class FormHewanState {
             status = status
         )
     }
+
+    /**
+     * Validasi, lalu: bila status terjual, tampilkan konfirmasi dan kembalikan null;
+     * selain itu kembalikan request yang boleh langsung dikirim.
+     */
+    fun siapkanPengiriman(): HewanRequest? {
+        val request = validasi() ?: return null
+        if (request.status == STATUS_TERJUAL) {
+            tampilkanKonfirmasiTerjual = true
+            return null
+        }
+        return request
+    }
+
+    /** Dipanggil saat pengguna menyetujui dialog konfirmasi terjual. */
+    fun konfirmasiTerjual(): HewanRequest? {
+        tampilkanKonfirmasiTerjual = false
+        return validasi()
+    }
+
+    fun batalkanKonfirmasiTerjual() {
+        tampilkanKonfirmasiTerjual = false
+    }
 }
 
 class TambahViewModel(private val hewanRepository: HewanRepository) : ViewModel() {
@@ -105,8 +132,22 @@ class TambahViewModel(private val hewanRepository: HewanRepository) : ViewModel(
     fun simpan() {
         if (sedangMenyimpan) return
         pesanError = null
-        val request = form.validasi() ?: return
+        val request = form.siapkanPengiriman() ?: return
+        kirim(request)
+    }
 
+    fun simpanSetelahKonfirmasi() {
+        if (sedangMenyimpan) return
+        pesanError = null
+        val request = form.konfirmasiTerjual() ?: return
+        kirim(request)
+    }
+
+    fun batalkanKonfirmasi() {
+        form.batalkanKonfirmasiTerjual()
+    }
+
+    private fun kirim(request: HewanRequest) {
         viewModelScope.launch {
             sedangMenyimpan = true
             when (val hasil = hewanRepository.tambah(request)) {

@@ -8,6 +8,7 @@
     <string name="aksi_hapus">Hapus</string>
     <string name="aksi_ubah">Ubah</string>
     <string name="aksi_pilih">Pilih</string>
+    <string name="aksi_keluar">Keluar</string>
 
     <!-- Content description ikon -->
     <string name="cd_kembali">Kembali</string>
@@ -26,6 +27,7 @@
     <string name="error_umum">Terjadi kesalahan. Coba lagi.</string>
     <string name="pesan_sesi_berakhir">Sesi berakhir, silakan login kembali</string>
     <string name="pesan_registrasi_berhasil">Registrasi berhasil, silakan login</string>
+    <string name="error_hewan_terjual_tidak_dapat_diubah">Data hewan yang sudah terjual tidak dapat diubah.</string>
 
     <!-- Validasi klien -->
     <string name="error_email_tidak_valid">Format email tidak valid</string>
@@ -60,6 +62,7 @@
     <!-- Detail -->
     <string name="detail_judul">Detail Hewan</string>
     <string name="detail_dialog_hapus_judul">Hapus data hewan ini?</string>
+    <string name="detail_catatan_terjual">Hewan yang sudah terjual tidak dapat diubah.</string>
     <string name="label_nama">Nama</string>
     <string name="label_jenis">Jenis</string>
     <string name="label_tanggal_lahir">Tanggal lahir</string>
@@ -75,6 +78,13 @@
     <string name="form_tanggal_placeholder">Pilih tanggal</string>
     <string name="form_harga">Harga (Rp)</string>
     <string name="form_status">Status</string>
+
+    <!-- Dialog konfirmasi -->
+    <string name="dialog_terjual_judul">Tandai sebagai terjual?</string>
+    <string name="dialog_terjual_pesan">Data hewan yang sudah terjual tidak dapat diubah lagi.</string>
+    <string name="dialog_terjual_konfirmasi">Ya, simpan</string>
+    <string name="dialog_keluar_judul">Keluar dari akun?</string>
+    <string name="dialog_keluar_pesan">Anda harus login lagi untuk mengakses katalog.</string>
 
     <!-- Nilai tampilan -->
     <string name="status_tersedia">Tersedia</string>
